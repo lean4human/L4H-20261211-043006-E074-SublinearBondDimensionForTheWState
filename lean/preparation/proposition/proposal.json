@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $d(n)$ be the least positive bond dimension of a translation-invariant matrix product state representation with periodic boundary conditions of the normalized $n$-qubit W-state.",
+      "id": "minimum-bond-dimension",
+      "lean_fragment": "∃ d : ℕ, 1 ≤ d ∧ (d : ℝ) ≤ ε * (n : ℝ) ∧\n          ∃ A : Fin 2 → Matrix (Fin d) (Fin d) ℂ,\n            ∀ w : Fin n → Fin 2,\n              Matrix.trace (List.ofFn fun i => A (w i)).prod =\n                if ∑ i, (w i : ℕ) = 1 then ((1 / Real.sqrt n : ℝ) : ℂ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can this linear upper bound be replaced by a sublinear upper bound as $n\\to\\infty$? Equivalently, does $d(n)=o(n)$ hold? This asks whether\n$$\n\\forall \\varepsilon\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{Z}_{\\ge 1}\\ \\forall n\\in\\mathbb{Z}_{\\ge 1},\\qquad n\\ge N \\implies d(n)\\le \\varepsilon n.\n$$",
+      "id": "sublinear-tail",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        ∃ d : ℕ, 1 ≤ d ∧ (d : ℝ) ≤ ε * (n : ℝ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In bond dimension $d$, the representation uses the same pair of complex $d\\times d$ matrices $A_0,A_1$ at every site.",
+      "id": "periodic-site-independent-pair",
+      "lean_fragment": "∃ A : Fin 2 → Matrix (Fin d) (Fin d) ℂ,\n            ∀ w : Fin n → Fin 2,\n              Matrix.trace (List.ofFn fun i => A (w i)).prod =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every binary word $w=(w_1,\\ldots,w_n)\\in\\{0,1\\}^n$, the ordered product must satisfy\n$$\n\\operatorname{Tr}(A_{w_1}\\cdots A_{w_n}) =\n\\begin{cases}\n\\frac{1}{\\sqrt{n}}, & \\sum_{j=1}^n w_j=1,\\\\\n0, & \\sum_{j=1}^n w_j\\ne 1.\n\\end{cases}\n$$",
+      "id": "exact-normalized-amplitudes",
+      "lean_fragment": "∀ w : Fin n → Fin 2,\n              Matrix.trace (List.ofFn fun i => A (w i)).prod =\n                if ∑ i, (w i : ℕ) = 1 then ((1 / Real.sqrt n : ℝ) : ℂ) else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e7735edfef1582288df46275446dc2a962ed2df",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates the growth-order question using a threshold for every positive tolerance. For each size at or above that threshold, one pair of complex matrices realizes every coefficient of the normalized W-state exactly.",
+      "credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte posed the asymptotic optimality question in Problem Five of the second arXiv version of their 2023 paper.",
+      "motivation": "The known construction uses a bond dimension of roughly half the number of qubits. The question asks whether exact periodic and site-independent representations can achieve a bond dimension whose ratio to the number of qubits tends to zero.",
+      "statement": "For each positive integer $n$, let $d(n)$ be the least positive bond dimension of a translation-invariant matrix product state representation with periodic boundary conditions of the normalized $n$-qubit W-state. Theorem One gives $d(n)\\le \\lfloor n/2\\rfloor+1$.\n\nCan this linear upper bound be replaced by a sublinear upper bound as $n\\to\\infty$? Equivalently, does $d(n)=o(n)$ hold? This asks whether\n$$\n\\forall \\varepsilon\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{Z}_{\\ge 1}\\ \\forall n\\in\\mathbb{Z}_{\\ge 1},\\qquad n\\ge N \\implies d(n)\\le \\varepsilon n.\n$$",
+      "title": "Can the W-state bond dimension grow sublinearly?"
+    },
+    "zh": {
+      "contribution": "目标将增长阶子问表述为对每个正容差给出一个阈值。对达到阈值的每个尺寸，由各位点共用的一对复矩阵精确给出归一化 W 态的全部系数。",
+      "credit": "Petr Klimov、Richik Sengupta 和 Jacob Biamonte 在二〇二三年论文的 arXiv 第二版第四节问题五提出渐近最优性问题。",
+      "motivation": "已知构造使用约为比特数一半的键维数。原作者询问能否在保持周期边界、各位点共用矩阵及精确表示的条件下，使最小键维数与比特数的比值趋于零。",
+      "statement": "对每个正整数 $n$，令 $d(n)$ 为归一化 $n$ 比特 W 态在周期边界条件下的平移不变矩阵积态表示所能达到的最小正键维数。定理一给出 $d(n)\\le \\lfloor n/2\\rfloor+1$。\n\n当 $n\\to\\infty$ 时，这个线性上界能否改进为次线性上界？等价地，是否有 $d(n)=o(n)$？也就是说，是否成立\n$$\n\\forall \\varepsilon\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{Z}_{\\ge 1}\\ \\forall n\\in\\mathbb{Z}_{\\ge 1},\\qquad n\\ge N \\implies d(n)\\le \\varepsilon n.\n$$",
+      "title": "W 态的最小键维数能否次线性增长？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043006-E074-SublinearBondDimensionForTheWState",
+  "review_scope": {
+    "boundary_cases": "The threshold length itself is included. Length zero is excluded by the positive threshold. Weight zero and weights above one have zero amplitude. At length one the weight-one amplitude is one.",
+    "correspondence": {
+      "conclusion": "For every positive real tolerance all sufficiently large lengths admit an exact representation with dimension at most the tolerance multiplied by the length.",
+      "correspondence": "The minimum admissible dimension is attained for each positive length. The bound on the minimum is therefore equivalent to existence of an admissible pair in a dimension meeting the bound.",
+      "definitions": "Definitions Two to Five and Equations Five, Seven and Eight give the site-independent periodic trace, exact normalized coefficients and minimum admissible dimension.",
+      "hypotheses": "The length, threshold and chosen bond dimension are positive integers. The tolerance is real and positive. The two complex square matrices are the same at every site.",
+      "reviewer": "site-review-P5gXfHqVO1XNADL8XTqRMWjFbT4pdRtvaTY-vgUn3Ys",
+      "scope": "The target states the growth-order question in the affirmative as a uniform sublinear upper bound. The source also discusses leading constant, exact asymptotic rate and pointwise optimality as separate matters.",
+      "source_statement": "Section Four, page seventeen, Problem Five asks whether the estimate in Theorem One is asymptotically optimal. The discussions after Definition Five and Theorem One distinguish asymptotic order from leading constant."
+    },
+    "dependencies": "Definitions Two through Five give the representation test and attained minimum. Theorem One provides the background upper bound in the same dimension after normalization.",
+    "domains": "Lengths, thresholds and dimensions are positive natural numbers. The words are binary, the matrices are complex, and the upper bound is compared over the real numbers.",
+    "nonvacuity": "Every threshold admits infinitely many lengths. Each positive length gives words of weights zero and one. Definition Five ensures the minimum dimension is well defined.",
+    "preparer": "site-publication-1e7735edfef1582288df46275446dc2a962ed2df",
+    "reviewer": "site-review-P5gXfHqVO1XNADL8XTqRMWjFbT4pdRtvaTY-vgUn3Ys",
+    "source_sha256": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687",
+    "target_digest": "5d734c886bb628a0d7831702757db35f1d902d757418d969bbef307ce85956f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Klimov",
+      "Richik Sengupta",
+      "Jacob Biamonte"
+    ],
+    "locator": "Section Four, Problem Five, page seventeen, question about the growth order. See Section Two, page five, after Definition Five, and Section Three, page nine, after Theorem One.",
+    "path": "README.md",
+    "prior_credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte asked about asymptotic optimality in Problem Five. This formulation makes explicit the question of a sublinear upper bound.",
+    "revision": "1e7735edfef1582288df46275446dc2a962ed2df",
+    "sha256": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687"
+  },
+  "source_digest": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687",
+  "sources": {
+    "README.md": {
+      "sha256": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        ∃ d : ℕ, 1 ≤ d ∧ (d : ℝ) ≤ ε * (n : ℝ) ∧\n          ∃ A : Fin 2 → Matrix (Fin d) (Fin d) ℂ,\n            ∀ w : Fin n → Fin 2,\n              Matrix.trace (List.ofFn fun i => A (w i)).prod =\n                if ∑ i, (w i : ℕ) = 1 then ((1 / Real.sqrt n : ℝ) : ℂ) else 0\n",
+    "state": "preparing",
+    "target_digest": "5d734c886bb628a0d7831702757db35f1d902d757418d969bbef307ce85956f7"
+  },
+  "target_id": "proposition"
+}

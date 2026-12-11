@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded. At length one, the dimension-one pair with scalars zero and one realizes the normalized state.",
+      "clause": "minimum-bond-dimension",
+      "conclusion": "An admissible witness of bounded dimension bounds the minimum. Conversely an exact representation attaining the minimum provides a witness whenever the minimum meets the bound.",
+      "definitions": "Definition Five takes the least admissible dimension. This minimum is attained since the admissible dimensions form a nonempty subset of the positive integers.",
+      "dependencies": "The equivalence uses existence and well-ordering of the positive natural dimensions. The linear estimate supplies context for the asymptotic question.",
+      "hypotheses": "The length is positive because it is at or above a threshold of at least one. The dimension witness is expressly required to be positive.",
+      "nonvacuity": "The paper establishes existence for each positive length. Its Theorem One gives a normalized representation within the stated linear bound.",
+      "quantifiers": "For each fixed positive length the minimum ranges over positive dimensions admitting a pair that satisfies the trace equations.",
+      "scope_and_credit": "The minimum follows Definitions Two and Five of Klimov, Sengupta and Biamonte. The target uses the equivalent bounded witness formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself is included. A dimension equal to the real upper bound is permitted. Omitting finitely many initial lengths leaves the asymptotic question unchanged.",
+      "clause": "sublinear-tail",
+      "conclusion": "Every length in the tail admits a representation of positive dimension at most the tolerance times the length.",
+      "definitions": "A sublinear bound for the minimum means its ratio to length converges to zero. For positive lengths, multiplying by the length gives the displayed real inequality.",
+      "dependencies": "Definition Five gives the attained minimum and thus the equivalence with a bounded existing witness. Lean compares the natural dimension and length after real casting.",
+      "hypotheses": "The inequality is required for every positive real tolerance. The positive threshold ensures that all lengths covered by the bound are positive.",
+      "nonvacuity": "Each threshold leaves infinitely many tested lengths, and the bound is required there for arbitrarily small positive tolerances.",
+      "quantifiers": "Lean quantifies over every positive real tolerance, then chooses a positive natural threshold, then quantifies over every natural length at or above that threshold.",
+      "scope_and_credit": "Section Four, Problem Five asks about asymptotic optimality. The discussions after Definition Five and Theorem One distinguish growth order and leading constant. The target adopts the uniform sublinear formulation of the growth-order branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives scalar matrices and still obeys the same trace condition. Both the zero and one symbol are available at each position.",
+      "clause": "periodic-site-independent-pair",
+      "conclusion": "For each fixed length the same two matrices are used in the trace test for every word. The chosen pair can vary with the length and dimension.",
+      "definitions": "The pair is a function from the two-element set to square matrices with complex entries and common dimension. The trace of their ordered product implements periodic boundary conditions.",
+      "dependencies": "The clause uses finite square matrices, finite ordered list products and the ordinary matrix trace. All such complex matrix pairs are eligible.",
+      "hypotheses": "The matrices share a positive dimension and complex entries. Their selection depends on the bit value and is independent of site.",
+      "nonvacuity": "The index set for rows and columns is nonempty and both binary symbols occur among the words tested at each positive length.",
+      "quantifiers": "The pair is chosen for the given length and dimension before all words are considered. Each position selects its matrix using the bit at that position.",
+      "scope_and_credit": "This is the site-independent periodic convention in Section Two, Definition Two and Equation Five of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero word falls in the zero branch. At length one the one-symbol word has coefficient one. Every word of weight at least two is in the zero branch.",
+      "clause": "exact-normalized-amplitudes",
+      "conclusion": "The trace must equal the reciprocal real square root embedded in the complex numbers at weight one and complex zero at all other weights.",
+      "definitions": "A word is a function from positions to two symbols. The finite list preserves position order for the matrix product, and its trace has complex values.",
+      "dependencies": "Definitions Three and Four and Equations Seven and Eight give the normalization and cases. Lean uses the real square root, real inclusion into the complex numbers, matrix multiplication and trace.",
+      "hypotheses": "Positive length makes its real square root positive. The bits are cast to natural numbers so their finite sum is the Hamming weight.",
+      "nonvacuity": "Every positive length has a word of weight zero and a word of weight one, so both coefficient branches constrain each representation.",
+      "quantifiers": "The coefficient identity is universal over all binary words of the chosen length for the already selected pair. The finite sum counts the ones in the full word.",
+      "scope_and_credit": "The exact coefficient law follows the normalized W-state convention of the original authors. The tolerance in the statement governs dimension only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eebba99172e8f444b8f9fa814133271d6ad937a9153d3d18cc87ef706a2021a9",
+  "repository": "lean4human/L4H-20261211-043006-E074-SublinearBondDimensionForTheWState",
+  "reviewer_operation": "site-review-P5gXfHqVO1XNADL8XTqRMWjFbT4pdRtvaTY-vgUn3Ys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two gives the site-independent periodic trace, exact normalized coefficients and the minimum dimension. Theorem One supplies the linear upper bound, and Problem Five asks about asymptotic optimality. The passages after Definition Five and Theorem One identify growth order and leading coefficient. The frozen target expresses the growth-order branch as a uniform sublinear bound. Replacing the bound on the attained minimum by an existing admissible pair of bounded dimension preserves the full quantifier order and the trace requirements for every word. The linear estimate serves as background and the positive sublinear statement supplies the proof obligation.",
+  "source_digest": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687",
+  "target_id": "proposition"
+}
