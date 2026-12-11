@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043006-E074-SublinearBondDimensionForTheWState",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $d(n)$ be the least positive bond dimension of a translation-invariant matrix product state representation with periodic boundary conditions of the normalized $n$-qubit W-state. Theorem One gives $d(n)\\le \\lfloor n/2\\rfloor+1$.\n\nCan this linear upper bound be replaced by a sublinear upper bound as $n\\to\\infty$? Equivalently, does $d(n)=o(n)$ hold? This asks whether\n$$\n\\forall \\varepsilon\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{Z}_{\\ge 1}\\ \\forall n\\in\\mathbb{Z}_{\\ge 1},\\qquad n\\ge N \\implies d(n)\\le \\varepsilon n.\n$$",
+          "title": "Can the W-state bond dimension grow sublinearly?",
+          "value": "The question asks whether exact periodic, translation-invariant representations of the W-state can achieve a bond dimension that is a vanishing fraction of the number of sites."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $d(n)$ 为归一化 $n$ 比特 W 态在周期边界条件下的平移不变矩阵积态表示所能达到的最小正键维数。定理一给出 $d(n)\\le \\lfloor n/2\\rfloor+1$。\n\n当 $n\\to\\infty$ 时，这个线性上界能否改进为次线性上界？等价地，是否有 $d(n)=o(n)$？也就是说，是否成立\n$$\n\\forall \\varepsilon\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{Z}_{\\ge 1}\\ \\forall n\\in\\mathbb{Z}_{\\ge 1},\\qquad n\\ge N \\implies d(n)\\le \\varepsilon n.\n$$",
+          "title": "W 态的最小键维数能否次线性增长？",
+          "value": "本题询问，在精确表示 W 态并保持平移不变性和周期边界条件时，能否让键维数与位点数的比值趋于零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Klimov",
+          "Richik Sengupta",
+          "Jacob Biamonte"
+        ],
+        "locator": "Section Four, Problem Five, page seventeen, question about the growth order. See Section Two, page five, after Definition Five, and Section Three, page nine, after Theorem One.",
+        "path": "README.md",
+        "prior_credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte asked about asymptotic optimality in Problem Five. This formulation makes explicit the question of a sublinear upper bound.",
+        "revision": "1e7735edfef1582288df46275446dc2a962ed2df",
+        "sha256": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687"
+      },
+      "state": "preparing",
+      "target_digest": "5d734c886bb628a0d7831702757db35f1d902d757418d969bbef307ce85956f7"
+    }
+  }
 }
