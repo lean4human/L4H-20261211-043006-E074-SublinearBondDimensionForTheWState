@@ -24,6 +24,30 @@
           "value": "本题询问，在精确表示 W 态并保持平移不变性和周期边界条件时，能否让键维数与位点数的比值趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold length itself is included. Length zero is excluded by the positive threshold. Weight zero and weights above one have zero amplitude. At length one the weight-one amplitude is one.",
+        "correspondence": {
+          "conclusion": "For every positive real tolerance all sufficiently large lengths admit an exact representation with dimension at most the tolerance multiplied by the length.",
+          "correspondence": "The minimum admissible dimension is attained for each positive length. The bound on the minimum is therefore equivalent to existence of an admissible pair in a dimension meeting the bound.",
+          "definitions": "Definitions Two to Five and Equations Five, Seven and Eight give the site-independent periodic trace, exact normalized coefficients and minimum admissible dimension.",
+          "hypotheses": "The length, threshold and chosen bond dimension are positive integers. The tolerance is real and positive. The two complex square matrices are the same at every site.",
+          "reviewer": "site-review-P5gXfHqVO1XNADL8XTqRMWjFbT4pdRtvaTY-vgUn3Ys",
+          "scope": "The target states the growth-order question in the affirmative as a uniform sublinear upper bound. The source also discusses leading constant, exact asymptotic rate and pointwise optimality as separate matters.",
+          "source_statement": "Section Four, page seventeen, Problem Five asks whether the estimate in Theorem One is asymptotically optimal. The discussions after Definition Five and Theorem One distinguish asymptotic order from leading constant."
+        },
+        "dependencies": "Definitions Two through Five give the representation test and attained minimum. Theorem One provides the background upper bound in the same dimension after normalization.",
+        "domains": "Lengths, thresholds and dimensions are positive natural numbers. The words are binary, the matrices are complex, and the upper bound is compared over the real numbers.",
+        "evidence": {
+          "audit_sha256": "0f191a078d7f508062090eb341d841d96c3a1b10617f35f351d08e3a0319164a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eebba99172e8f444b8f9fa814133271d6ad937a9153d3d18cc87ef706a2021a9"
+        },
+        "nonvacuity": "Every threshold admits infinitely many lengths. Each positive length gives words of weights zero and one. Definition Five ensures the minimum dimension is well defined.",
+        "preparer": "site-publication-1e7735edfef1582288df46275446dc2a962ed2df",
+        "reviewer": "site-review-P5gXfHqVO1XNADL8XTqRMWjFbT4pdRtvaTY-vgUn3Ys",
+        "source_sha256": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687",
+        "target_digest": "5d734c886bb628a0d7831702757db35f1d902d757418d969bbef307ce85956f7"
+      },
       "source": {
         "authors": [
           "Petr Klimov",
@@ -36,7 +60,7 @@
         "revision": "1e7735edfef1582288df46275446dc2a962ed2df",
         "sha256": "1898005adc04ee9c50c3ab4324bcbf29654b98c86f9527059da293507e6d2687"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d734c886bb628a0d7831702757db35f1d902d757418d969bbef307ce85956f7"
     }
   }
